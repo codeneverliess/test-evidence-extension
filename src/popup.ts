@@ -3,6 +3,10 @@ import {
     TestRun
 } from "./models/evidence";
 
+const newTestRunButton = document.getElementById(
+    "newTestRun"
+) as HTMLButtonElement;
+
 const captureButton = document.getElementById(
     "captureStep"
 ) as HTMLButtonElement;
@@ -184,3 +188,43 @@ function displayStep(step: EvidenceStep): void {
         stepContainer
     );
 }
+
+newTestRunButton.addEventListener(
+    "click",
+    async () => {
+
+        const hasExistingSteps =
+            testRun.steps.length > 0;
+
+        if (hasExistingSteps) {
+
+            const confirmed =
+                confirm(
+                    "Are you sure you want to start a new test run? " +
+                    "Current evidence will be deleted."
+                );
+
+            if (!confirmed) {
+                return;
+            }
+        }
+
+        testRun = {
+            testCaseName: "",
+            startedAt: new Date().toISOString(),
+            steps: []
+        };
+
+        await chrome.storage.local.remove(
+            "testRun"
+        );
+
+        testCaseInput.value = "";
+        descriptionInput.value = "";
+
+        evidenceContainer.innerHTML = "";
+
+        statusMessage.textContent =
+            "New test run started.";
+    }
+);
