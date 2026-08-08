@@ -5,7 +5,8 @@
   "description": "Capture step-by-step test evidence",
 
   "permissions": [
-    "activeTab"
+    "activeTab",
+    "storage"
   ],
 
   "action": {

@@ -1,8 +1,15 @@
-import { EvidenceStep } from "./models/evidence";
+import {
+    EvidenceStep,
+    TestRun
+} from "./models/evidence";
 
 const captureButton = document.getElementById(
     "captureStep"
 ) as HTMLButtonElement;
+
+const testCaseInput = document.getElementById(
+    "testCaseName"
+) as HTMLInputElement;
 
 const descriptionInput = document.getElementById(
     "stepDescription"
@@ -16,11 +23,29 @@ const evidenceContainer = document.getElementById(
     "evidenceContainer"
 ) as HTMLDivElement;
 
-const evidenceSteps: EvidenceStep[] = [];
+let testRun: TestRun = {
+    testCaseName: "",
+    startedAt: new Date().toISOString(),
+    steps: []
+};
+
+loadTestRun();
+
 
 captureButton.addEventListener("click", async () => {
 
-    const description = descriptionInput.value.trim();
+    const testCaseName =
+        testCaseInput.value.trim();
+
+    const description =
+        descriptionInput.value.trim();
+
+    if (!testCaseName) {
+        statusMessage.textContent =
+            "Please enter a test case name.";
+
+        return;
+    }
 
     if (!description) {
         statusMessage.textContent =
@@ -56,13 +81,18 @@ captureButton.addEventListener("click", async () => {
                 }
             );
 
+        testRun.testCaseName =
+            testCaseName;
+
         const step: EvidenceStep = {
-            stepNumber: evidenceSteps.length + 1,
+            stepNumber: testRun.steps.length + 1,
             description,
             screenshot
         };
 
-        evidenceSteps.push(step);
+        testRun.steps.push(step);
+
+        await saveTestRun();
 
         displayStep(step);
 
@@ -83,6 +113,53 @@ captureButton.addEventListener("click", async () => {
     }
 });
 
+
+async function saveTestRun(): Promise<void> {
+
+    await chrome.storage.local.set({
+        testRun
+    });
+
+    console.log(
+        "Test run saved:",
+        testRun
+    );
+}
+
+
+async function loadTestRun(): Promise<void> {
+
+    const result =
+        await chrome.storage.local.get("testRun");
+
+    if (result.testRun) {
+
+        testRun =
+            result.testRun as TestRun;
+
+        testCaseInput.value =
+            testRun.testCaseName;
+
+        evidenceContainer.innerHTML = "";
+
+        for (const step of testRun.steps) {
+            displayStep(step);
+        }
+
+        statusMessage.textContent =
+            `${testRun.steps.length} step(s) restored.`;
+
+    } else {
+
+        testRun = {
+            testCaseName: "",
+            startedAt: new Date().toISOString(),
+            steps: []
+        };
+    }
+}
+
+
 function displayStep(step: EvidenceStep): void {
 
     const stepContainer =
@@ -98,7 +175,6 @@ function displayStep(step: EvidenceStep): void {
         <img
             src="${step.screenshot}"
             alt="Step ${step.stepNumber} screenshot"
-            style="max-width: 100%;"
         >
 
         <hr>

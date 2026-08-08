@@ -1,10 +1,22 @@
 const captureButton = document.getElementById("captureStep");
+const testCaseInput = document.getElementById("testCaseName");
 const descriptionInput = document.getElementById("stepDescription");
 const statusMessage = document.getElementById("status");
 const evidenceContainer = document.getElementById("evidenceContainer");
-const evidenceSteps = [];
+let testRun = {
+    testCaseName: "",
+    startedAt: new Date().toISOString(),
+    steps: []
+};
+loadTestRun();
 captureButton.addEventListener("click", async () => {
+    const testCaseName = testCaseInput.value.trim();
     const description = descriptionInput.value.trim();
+    if (!testCaseName) {
+        statusMessage.textContent =
+            "Please enter a test case name.";
+        return;
+    }
     if (!description) {
         statusMessage.textContent =
             "Please enter a step description.";
@@ -26,12 +38,15 @@ captureButton.addEventListener("click", async () => {
         const screenshot = await chrome.tabs.captureVisibleTab(tab.windowId, {
             format: "png"
         });
+        testRun.testCaseName =
+            testCaseName;
         const step = {
-            stepNumber: evidenceSteps.length + 1,
+            stepNumber: testRun.steps.length + 1,
             description,
             screenshot
         };
-        evidenceSteps.push(step);
+        testRun.steps.push(step);
+        await saveTestRun();
         displayStep(step);
         descriptionInput.value = "";
         statusMessage.textContent =
@@ -43,6 +58,34 @@ captureButton.addEventListener("click", async () => {
             `Screenshot failed: ${error}`;
     }
 });
+async function saveTestRun() {
+    await chrome.storage.local.set({
+        testRun
+    });
+    console.log("Test run saved:", testRun);
+}
+async function loadTestRun() {
+    const result = await chrome.storage.local.get("testRun");
+    if (result.testRun) {
+        testRun =
+            result.testRun;
+        testCaseInput.value =
+            testRun.testCaseName;
+        evidenceContainer.innerHTML = "";
+        for (const step of testRun.steps) {
+            displayStep(step);
+        }
+        statusMessage.textContent =
+            `${testRun.steps.length} step(s) restored.`;
+    }
+    else {
+        testRun = {
+            testCaseName: "",
+            startedAt: new Date().toISOString(),
+            steps: []
+        };
+    }
+}
 function displayStep(step) {
     const stepContainer = document.createElement("div");
     stepContainer.innerHTML = `
@@ -55,7 +98,6 @@ function displayStep(step) {
         <img
             src="${step.screenshot}"
             alt="Step ${step.stepNumber} screenshot"
-            style="max-width: 100%;"
         >
 
         <hr>

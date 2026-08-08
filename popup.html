@@ -11,14 +11,21 @@
             font-family: Arial, sans-serif;
         }
 
+        input,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 5px;
+        }
+
         button {
             padding: 8px 12px;
             cursor: pointer;
         }
 
-        #screenshot {
+        img {
             width: 100%;
-            margin-top: 15px;
+            margin-top: 10px;
             border: 1px solid #ccc;
         }
     </style>
@@ -26,18 +33,27 @@
 
 <body>
 
-    <h2>Test Evidence Recorder v0.3</h2>
+    <h2>Test Evidence Recorder v0.5</h2>
+
+    <label for="testCaseName">
+        Test Case
+    </label>
+
+    <input
+        id="testCaseName"
+        type="text"
+        placeholder="e.g. Create Sales Order"
+    >
+
+    <br><br>
 
     <label for="stepDescription">
         Step Description
     </label>
 
-    <br><br>
-
     <textarea
         id="stepDescription"
         rows="3"
-        cols="50"
         placeholder="Describe the action performed..."
     ></textarea>
 
@@ -53,7 +69,10 @@
 
     <div id="evidenceContainer"></div>
 
-    <script type="module" src="dist/popup.js"></script>
+    <script
+        type="module"
+        src="dist/popup.js">
+    </script>
 
 </body>
 
