@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Test Evidence Recorder",
+  "version": "0.1.0",
+  "description": "Capture step-by-step test evidence",
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

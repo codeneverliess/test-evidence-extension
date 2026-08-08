@@ -1,0 +1,17 @@
+{
+  "name": "test-evidence-extension",
+  "version": "0.1.0",
+  "description": "Chrome extension for capturing test evidence",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/chrome": "^0.2.5",
+    "typescript": "^7.0.2"
+  }
+}
