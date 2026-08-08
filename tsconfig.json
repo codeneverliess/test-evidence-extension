@@ -5,7 +5,10 @@
     "strict": true,
     "outDir": "dist",
     "rootDir": "src",
-    "types": ["chrome"]
+    "types": ["chrome"],
+    "verbatimModuleSyntax": true
   },
-  "include": ["src/**/*.ts"]
+  "include": [
+    "src/**/*.ts"
+  ]
 }

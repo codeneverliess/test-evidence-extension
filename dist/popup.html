@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Evidence Recorder</title>
+
+    <style>
+        body {
+            width: 500px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        img {
+            width: 100%;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+  <script type="module" crossorigin src="./assets/popup-DV3iJQ3M.js"></script>
+</head>
+
+<body>
+
+    <h2>Test Evidence Recorder v0.5</h2>
+
+    <label for="testCaseName">
+        Test Case
+    </label>
+
+    <input
+        id="testCaseName"
+        type="text"
+        placeholder="e.g. Create Sales Order"
+    >
+
+    <br><br>
+
+    <button id="newTestRun">
+         New Test Run
+    </button>
+    <br><br>
+
+  
+
+
+    <br><br>
+
+
+    <label for="stepDescription">
+        Step Description
+    </label>
+
+    <textarea
+        id="stepDescription"
+        rows="3"
+        placeholder="Describe the action performed..."
+    ></textarea>
+
+    <br><br>
+
+    <label for="expectedResult">
+    Expected Result
+</label>
+
+<textarea
+    id="expectedResult"
+    rows="3"
+    placeholder="What should happen?"
+></textarea>
+
+<br><br>
+
+
+<label for="actualResult">
+    Actual Result
+</label>
+
+<textarea
+    id="actualResult"
+    rows="3"
+    placeholder="What actually happened?"
+></textarea>
+
+<br><br>
+
+
+<label for="stepStatus">
+    Status
+</label>
+
+<select id="stepStatus">
+
+    <option value="PASS">
+        PASS
+    </option>
+
+    <option value="FAIL">
+        FAIL
+    </option>
+
+    <option value="BLOCKED">
+        BLOCKED
+    </option>
+
+</select>
+
+<br><br>
+
+    <button id="captureStep">
+        Capture Step
+    </button>
+
+    <p id="status"></p>
+
+    <hr>
+
+    <div id="evidenceContainer"></div>
+
+
+    <br><br>
+
+        <button id="generateWord">
+            Generate Word
+        </button>
+</body>
+
+</html>

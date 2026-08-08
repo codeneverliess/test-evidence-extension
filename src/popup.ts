@@ -1,7 +1,33 @@
-import {
+import type {
     EvidenceStep,
     TestRun
 } from "./models/evidence";
+import {
+    generateWordReport
+} from "./services/word-report";
+
+
+const expectedResult =
+    document.getElementById(
+        "expectedResult"
+    ) as HTMLTextAreaElement;
+
+
+const actualResult =
+    document.getElementById(
+        "actualResult"
+    ) as HTMLTextAreaElement;
+
+
+const stepStatus =
+    document.getElementById(
+        "stepStatus"
+    ) as HTMLSelectElement;
+    
+const generateWordButton =document.getElementById(
+        "generateWord"
+    ) as HTMLButtonElement;
+
 
 const newTestRunButton = document.getElementById(
     "newTestRun"
@@ -22,6 +48,8 @@ const descriptionInput = document.getElementById(
 const statusMessage = document.getElementById(
     "status"
 ) as HTMLParagraphElement;
+
+
 
 const evidenceContainer = document.getElementById(
     "evidenceContainer"
@@ -91,7 +119,19 @@ captureButton.addEventListener("click", async () => {
         const step: EvidenceStep = {
             stepNumber: testRun.steps.length + 1,
             description,
-            screenshot
+            expectedResult:
+        expectedResult.value,
+
+    actualResult:
+        actualResult.value,
+
+    status:
+        stepStatus.value as
+            "PASS" |
+            "FAIL" |
+            "BLOCKED",
+    screenshot        
+
         };
 
         testRun.steps.push(step);
@@ -104,6 +144,12 @@ captureButton.addEventListener("click", async () => {
 
         statusMessage.textContent =
             `Step ${step.stepNumber} captured successfully.`;
+
+            // 6. Clear fields for the NEXT step
+    
+    expectedResult.value = "";
+    actualResult.value = "";
+    stepStatus.value = "PASS";
 
     } catch (error) {
 
@@ -228,3 +274,81 @@ newTestRunButton.addEventListener(
             "New test run started.";
     }
 );
+
+generateWordButton.addEventListener(
+    "click",
+    async () => {
+
+        if (testRun.steps.length === 0) {
+
+            statusMessage.textContent =
+                "Capture at least one step first.";
+
+            return;
+        }
+
+
+        try {
+
+            statusMessage.textContent =
+                "Generating Word document...";
+
+
+            const blob =
+                await generateWordReport(
+                    testRun
+                );
+
+
+            downloadWordDocument(
+                blob,
+                testRun.testCaseName
+            );
+
+
+            statusMessage.textContent =
+                "Word document generated.";
+
+        } catch (error) {
+
+            console.error(
+                "Word generation failed:",
+                error
+            );
+
+
+            statusMessage.textContent =
+                "Word generation failed.";
+        }
+    }
+);
+
+function downloadWordDocument(
+    blob: Blob,
+    testCaseName: string
+): void {
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href = url;
+
+
+    link.download =
+        `${testCaseName || "Test-Evidence"}.docx`;
+
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+
+    URL.revokeObjectURL(url);
+}

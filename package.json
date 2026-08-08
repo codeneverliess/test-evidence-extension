@@ -4,7 +4,7 @@
   "description": "Chrome extension for capturing test evidence",
   "main": "index.js",
   "scripts": {
-    "build": "tsc"
+    "build": "vite build"
   },
   "keywords": [],
   "author": "",
@@ -12,6 +12,10 @@
   "type": "commonjs",
   "devDependencies": {
     "@types/chrome": "^0.2.5",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.2.1"
+  },
+  "dependencies": {
+    "docx": "^9.7.1"
   }
 }

@@ -50,8 +50,13 @@
     <button id="newTestRun">
          New Test Run
     </button>
+    <br><br>
+
+  
+
 
     <br><br>
+
 
     <label for="stepDescription">
         Step Description
@@ -65,6 +70,54 @@
 
     <br><br>
 
+    <label for="expectedResult">
+    Expected Result
+</label>
+
+<textarea
+    id="expectedResult"
+    rows="3"
+    placeholder="What should happen?"
+></textarea>
+
+<br><br>
+
+
+<label for="actualResult">
+    Actual Result
+</label>
+
+<textarea
+    id="actualResult"
+    rows="3"
+    placeholder="What actually happened?"
+></textarea>
+
+<br><br>
+
+
+<label for="stepStatus">
+    Status
+</label>
+
+<select id="stepStatus">
+
+    <option value="PASS">
+        PASS
+    </option>
+
+    <option value="FAIL">
+        FAIL
+    </option>
+
+    <option value="BLOCKED">
+        BLOCKED
+    </option>
+
+</select>
+
+<br><br>
+
     <button id="captureStep">
         Capture Step
     </button>
@@ -75,11 +128,16 @@
 
     <div id="evidenceContainer"></div>
 
-    <script
-        type="module"
-        src="dist/popup.js">
-    </script>
 
+    <br><br>
+
+        <button id="generateWord">
+            Generate Word
+        </button>
+   <script
+        type="module"
+        src="/src/popup.ts">
+    </script>
 </body>
 
 </html>
