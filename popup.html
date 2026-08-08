@@ -1,20 +1,60 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Test Evidence Recorder</title>
+
+    <style>
+        body {
+            width: 500px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        #screenshot {
+            width: 100%;
+            margin-top: 15px;
+            border: 1px solid #ccc;
+        }
+    </style>
 </head>
 
 <body>
 
-    <h2>Test Evidence Recorder</h2>
+    <h2>Test Evidence Recorder v0.3</h2>
 
-    <p>Hello from v0.1!</p>
+    <label for="stepDescription">
+        Step Description
+    </label>
 
-    <button id="startEvidence">
-        Start Evidence
+    <br><br>
+
+    <textarea
+        id="stepDescription"
+        rows="3"
+        cols="50"
+        placeholder="Describe the action performed..."
+    ></textarea>
+
+    <br><br>
+
+    <button id="captureStep">
+        📷 Capture Step
     </button>
+
+    <p id="status"></p>
+
+    <hr>
+
+    <div id="evidenceContainer"></div>
 
     <script type="module" src="dist/popup.js"></script>
 
 </body>
+
 </html>
